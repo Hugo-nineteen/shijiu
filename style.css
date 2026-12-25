@@ -538,3 +538,58 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:8
 .rss-hint a{color:var(--accent);font-weight:750;text-decoration:underline;text-underline-offset:4px;padding:10px 2px}
 .foot-rss{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center;padding:8px 4px}
 @media (forced-colors:active){.rss-hint a,.foot-rss{color:LinkText}}
+
+/* v15 · Andy Bell / Piccalilli 式打印样式：响应式不只是屏幕尺寸，还有媒介。
+   纸上没有视频背景、玻璃和导航，只有黑字白纸、能读的链接和不被切断的卡片；
+   不然深色模式打印出来是白字压白纸，浅色模式也要白白烧掉一页背景墨。 */
+@media print{
+  @page{size:A4;margin:18mm 16mm}
+  /* 无论屏幕上是深是浅，纸上统一黑白高对比 */
+  :root,html[data-theme="dark"]{
+    --ink:#111;--muted:#333;--accent:#1a3a8f;
+    --sheet:#fff;--card:#fff;--card-soft:#fff;
+    --line:#999;--line2:#bbb;--chip:#eee;--shadow:none;
+    --glass:#fff;--glass-ink:#111;--glass-muted:#333;--glass-line:#bbb;
+    --nav-ink:#111;--dock-on:#111;
+  }
+  html,body{background:#fff!important;color:#111}
+  body{font-size:11pt;min-height:0;overflow:visible}
+  /* 纸上用不到的：背景视频、两套导航、进度条、命令面板、回到顶部、各种交互控件 */
+  .bg-media,.navwrap,.dock,.skip-link,.to-top,.cmd-overlay,.scroll-hint,
+  .bio-toggle,.filters,.post-search,.topics-line,.composer,.cacts,.more{display:none!important}
+  body::before{display:none!important}
+  /* 入场动画在纸上只会留下半透明/位移的残影，全部定格到最终状态 */
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  /* Hero 不再占满一屏，白字标题改黑字 */
+  .hero,.page-hero{min-height:0;padding:0 0 10mm}
+  .kicker,.mega,.hero-sub{color:#111;text-shadow:none}
+  .mega{font-size:30pt}
+  .page-hero .mega{font-size:26pt}
+  /* 玻璃改白底细边框：背景默认不打印，靠边框分层、不靠底色 */
+  .glass,.glass-lite,.sheet,.card,.post,.featured-item,.entry,footer{
+    background:#fff!important;box-shadow:none!important;
+    -webkit-backdrop-filter:none;backdrop-filter:none}
+  .profile,.card,.post,.featured-item,.entry{border:1px solid #bbb}
+  .sheet{border-top:0;border-radius:0}
+  .entry-a,.entry-b,.entry-c,.entry-d{color:#111}
+  .entry span{color:#333!important}
+  .tag,.cat,.stage,.now-updated{background:#eee!important;color:#111!important;border:1px solid #bbb}
+  /* 打印时给完整版：长简介直接展开，短简介和切换按钮一起退场 */
+  #bioShort{display:none!important}
+  #bioLong{display:block!important}
+  /* 链接在纸上点不了，把站外地址写在后面；站内相对链接不写，免得满页噪音 */
+  a{text-decoration:underline;text-underline-offset:2px}
+  a[href^="http"]::after,a[href^="mailto:"]::after{
+    content:" (" attr(href) ")";font-size:9pt;font-weight:400;color:#333;word-break:break-all}
+  /* 分页：标题不孤零零落在页尾，卡片不被拦腰切断，段落不留单行孤儿 */
+  h1,h2,h3{break-after:avoid}
+  .post,.card,.featured-item,.entry,.comment,.profile{break-inside:avoid}
+  p{orphans:3;widows:3}
+  /* A4 纸宽放不下四列 bento，收成两列 */
+  .bento{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+  .posts{grid-template-columns:1fr 1fr}
+  img{max-width:100%}
+  footer{border-top:1px solid #bbb}
+  footer::after{content:"hugo-nineteen.github.io/shijiu";font-size:9pt;color:#333}
+}

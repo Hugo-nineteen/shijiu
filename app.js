@@ -19,6 +19,13 @@
     document.documentElement.dataset.theme=next;
     try{localStorage.setItem('shijiu-theme',next)}catch(e){}
   });
+  // 长/短简介切换
+  var bioBtns=document.querySelectorAll('.bio-toggle button');
+  bioBtns.forEach(function(b){b.addEventListener('click',function(){
+    bioBtns.forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')});
+    var s=document.getElementById('bioShort'),l=document.getElementById('bioLong');
+    if(s&&l){var long=b.dataset.bio==='long';s.hidden=long;l.hidden=!long;}
+  })});
   // blog filter
   var fb=document.querySelectorAll('.filters button');
   fb.forEach(function(b){b.addEventListener('click',function(){

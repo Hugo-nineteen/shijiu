@@ -593,3 +593,21 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:8
   footer{border-top:1px solid #bbb}
   footer::after{content:"hugo-nineteen.github.io/shijiu";font-size:9pt;color:#333}
 }
+
+/* v16 · Adam Argyle (nerdy.dev) 式 finishing：浏览器生成的 UI 也要跟主题走。
+   默认灰滚动条/默认蓝选区压在海景玻璃上像没做完；给选区、滚动条、输入光标、
+   原生控件统一上站点 accent，深浅色各一套且对比度达标。只用标准属性，
+   不用 scrollbar-width:thin（会让滚动条更难抓），不支持的浏览器自动退回默认。 */
+:root{accent-color:#3f5fd0;scrollbar-color:#2f4fb3 #dbe9f7}
+html[data-theme="dark"]{accent-color:#8fa8ff;scrollbar-color:#8fa8ff #0a1830}
+::selection{background:#3f5fd0;color:#fff;text-shadow:none}
+html[data-theme="dark"] ::selection{background:#8fa8ff;color:#14213a}
+input,textarea{caret-color:var(--accent)}
+/* 标题断行均衡、正文避免末行只剩一两个字（中文同样受益于 pretty） */
+h1,h2,h3{text-wrap:balance}
+p,li,small{text-wrap:pretty}
+@media (forced-colors:active){
+  ::selection{background:Highlight;color:HighlightText}
+  :root,html[data-theme="dark"]{scrollbar-color:auto;accent-color:auto}
+}
+@media print{::selection{background:#ddd;color:#111}}

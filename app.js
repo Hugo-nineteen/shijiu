@@ -29,11 +29,17 @@
   // blog filter
   var fb=document.querySelectorAll('.filters button');
   fb.forEach(function(b){b.addEventListener('click',function(){
-    fb.forEach(function(x){x.classList.remove('on')});b.classList.add('on');
-    var cat=b.dataset.cat;
+    fb.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});
+    b.classList.add('on');b.setAttribute('aria-pressed','true');
+    var cat=b.dataset.cat,shown=0;
     document.querySelectorAll('.post').forEach(function(p){
-      p.style.display=(cat==='全部'||p.dataset.cat===cat)?'':'none';
+      var show=(cat==='全部'||p.dataset.cat===cat);
+      p.style.display=show?'':'none'; if(show)shown++;
     });
+    var empty=document.getElementById('postsEmpty');
+    if(empty)empty.hidden=shown>0;
+    var count=document.getElementById('postsCount');
+    if(count)count.textContent=cat+'：'+shown+' 篇';
   })});
   // 滚动视差 + 视频离屏暂停
   if(!reduceMotion){

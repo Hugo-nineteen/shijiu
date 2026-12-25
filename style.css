@@ -301,3 +301,15 @@ html[data-theme="dark"] .bio-toggle button.on{color:#0b1530}
 @media (prefers-reduced-motion:reduce){
   #bioShort:not([hidden]),#bioLong:not([hidden]){animation:none}
 }
+
+/* v4 · Maggie Appleton 数字花园：成熟度标签诚实交代完成度 */
+.garden-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:14px;color:var(--muted);font-size:14px;line-height:1.6}
+.stage{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;vertical-align:middle}
+.stage-seed{background:#e6f2df;color:#2f5d23}
+.stage-bud{background:#d7ecd9;color:#1e5c38}
+.stage-ever{background:#cfe6d8;color:#144d33}
+html[data-theme="dark"] .stage-seed{background:#2c4423;color:#cde8bd}
+html[data-theme="dark"] .stage-bud{background:#234d35;color:#bfe6cc}
+html[data-theme="dark"] .stage-ever{background:#1d4a3a;color:#b8e8d2}
+.posts-empty{margin-top:18px;border:1.5px dashed var(--line);border-radius:20px;padding:30px 16px;text-align:center;color:var(--muted);font-weight:550;background:var(--card-soft)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

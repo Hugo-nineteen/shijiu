@@ -10,22 +10,29 @@
 <script src="app.js"></script>
 </head>
 <body>
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<header class="navwrap"><div class="nav">
+<div class="bg-media" aria-hidden="true"><img class="bg-poster" src="assets/bg-poster.webp" alt=""><video class="bg-video" autoplay muted loop playsinline preload="auto" poster="assets/bg-poster.webp"><source src="assets/bg.mp4" type="video/mp4"></video><div class="bg-overlay"></div></div>
+<header class="navwrap"><div class="nav glass-lite">
 <a class="brand" href="index.html"><img src="assets/avatar.webp" alt="" width="32" height="32"><span>十九的个人世界</span></a>
-<nav aria-label="主导航"><a href="index.html">首页</a><a href="blog.html">分享</a><a href="links.html">交友</a><a href="about.html" class="on" aria-current="page">关于</a></nav>
+<nav class="topnav" aria-label="主导航"><a href="index.html">首页</a><a href="blog.html">分享</a><a href="links.html">交友</a><a href="about.html" class="on" aria-current="page">关于</a></nav>
 <button class="themebtn" id="themeBtn" aria-label="切换深色 / 浅色模式">
 <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
 <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
 </button>
 </div></header>
+<nav class="dock glass-lite" aria-label="底部导航"><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>首页</span></a><a href="blog.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>分享</span></a><a href="links.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 15.4c1.6.7 2.7 2.2 3 4.6"/></svg><span>交友</span></a><a href="about.html" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg><span>关于</span></a></nav>
 <main>
-<section class="glass about-hero reveal">
+<section class="page-hero">
+<p class="kicker reveal">ABOUT</p>
+<h1 class="mega reveal" style="animation-delay:.06s">关于</h1>
+<p class="hero-sub reveal" style="animation-delay:.12s">大二在校生 / 数码爱好者 / AI发烧友</p>
+</section>
+<div class="sheet">
+<section class="about-hero reveal">
 <img class="avatar" src="assets/avatar.webp" alt="十九的头像" width="108" height="108">
-<h1>十九</h1><p class="role">大二在校生 / 数码爱好者 / AI发烧友</p>
+<h2>十九</h2><p class="role">大二在校生 / 数码爱好者 / AI发烧友</p>
 <div class="tags"><span class="tag">学生</span><span class="tag">数码爱好者</span><span class="tag">AI发烧友</span></div>
 </section>
-<section class="glass prose section reveal" style="animation-delay:.08s">
+<section class="prose section reveal" style="animation-delay:.06s">
 <h2>关于我 👋</h2>
 <p>你好！我是十九，一名大二在校生，对数码与AI充满浓厚兴趣的发烧友。</p>
 <p>渴望学习更多知识，变得更加强大。这里是我的精神自留地，我会在这里分享技术探索、数码体验、AI学习心得，以及一些生活感悟。</p>
@@ -39,7 +46,9 @@
 <a href="mailto:3518988571@qq.com"><img src="assets/icon2.webp" alt="">邮箱</a>
 <a href="https://space.bilibili.com/646698087" target="_blank" rel="noopener"><img src="assets/icon3.webp" alt="">B站</a>
 </div>
-</section></main>
+</section>
+</div>
+</main>
 <footer><span>© 2026 十九的个人世界</span><div class="socials">
 <a href="https://qm.qq.com/q/rn8I26bl8O" target="_blank" rel="noopener" aria-label="QQ"><img src="assets/icon1.webp" alt="QQ" width="27" height="27"></a>
 <a href="mailto:3518988571@qq.com" aria-label="邮箱"><img src="assets/icon2.webp" alt="邮箱" width="27" height="27"></a>

@@ -1,9 +1,18 @@
-
 (function(){
  var saved=null; try{saved=localStorage.getItem('shijiu-theme')}catch(e){}
  var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
  document.documentElement.dataset.theme=saved||(prefersDark?'dark':'light');
  document.addEventListener('DOMContentLoaded',function(){
+  var video=document.querySelector('.bg-video');
+  var poster=document.querySelector('.bg-poster');
+  var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var saveData=!!(navigator.connection&&navigator.connection.saveData);
+  if(video&&(reduceMotion||saveData)){
+    video.removeAttribute('autoplay');video.pause();
+    var source=video.querySelector('source');if(source)source.remove();
+    video.removeAttribute('src');video.load();video.style.display='none';
+    video=null;
+  }
   var btn=document.getElementById('themeBtn');
   if(btn)btn.addEventListener('click',function(){
     var next=document.documentElement.dataset.theme==='dark'?'light':'dark';
@@ -19,5 +28,25 @@
       p.style.display=(cat==='全部'||p.dataset.cat===cat)?'':'none';
     });
   })});
+  // 滚动视差 + 视频离屏暂停
+  if(!reduceMotion){
+    var ticking=false;
+    var onScroll=function(){
+      if(ticking)return; ticking=true;
+      requestAnimationFrame(function(){
+        var y=window.scrollY||0;
+        var shift=Math.min(y*0.22,window.innerHeight*0.35);
+        if(video)video.style.transform='translateY('+(-shift)+'px)';
+        if(poster)poster.style.transform='translateY('+(-shift)+'px)';
+        if(video){
+          if(y>window.innerHeight*1.05){ if(!video.paused)video.pause(); }
+          else if(video.paused){ var p=video.play(); if(p&&p.catch)p.catch(function(){}); }
+        }
+        ticking=false;
+      });
+    };
+    window.addEventListener('scroll',onScroll,{passive:true});
+    onScroll();
+  }
  });
 })();

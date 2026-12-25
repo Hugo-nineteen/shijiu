@@ -377,3 +377,20 @@ main{scroll-margin-top:84px}
   .archive-list li{grid-template-columns:78px 1fr;gap:4px 12px}
   .archive-list li>span{grid-column:2}
 }
+
+/* v8 · Simon Willison 式站内搜索：关键词与分类筛选叠加，找得到才算存下来 */
+.post-search{display:flex;align-items:center;gap:10px;margin-top:22px;padding:6px 8px 6px 18px;min-height:56px;
+  border-radius:999px;background:var(--card);border:1px solid var(--line2);
+  box-shadow:0 8px 24px rgba(15,35,75,.07)}
+.post-search svg{width:20px;height:20px;flex:none;color:var(--muted)}
+.post-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);
+  font:inherit;font-size:16px;min-height:44px;outline:none}
+.post-search input::placeholder{color:var(--muted)}
+.post-search:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.post-search button{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;
+  background:var(--chip);color:var(--accent);font-size:13.5px;font-weight:700;
+  transition:transform .18s var(--ease-out)}
+.post-search button:active{transform:scale(.97)}
+.post-search+.filters{margin-top:16px}
+@media (forced-colors:active){.post-search{background:Canvas;color:CanvasText;border:1px solid CanvasText}
+  .post-search input{color:CanvasText}.post-search button{background:ButtonFace;color:ButtonText}}

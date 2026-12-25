@@ -34,24 +34,38 @@
     var s=document.getElementById('bioShort'),l=document.getElementById('bioLong');
     if(s&&l){var long=b.dataset.bio==='long';s.hidden=long;l.hidden=!long;}
   })});
-  // blog filter
+  // blog filter + 关键词搜索（两者叠加，任一变化都重新计算）
   var fb=document.querySelectorAll('.filters button');
-  fb.forEach(function(b){b.addEventListener('click',function(){
-    fb.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});
-    b.classList.add('on');b.setAttribute('aria-pressed','true');
-    var cat=b.dataset.cat,shown=0;
+  var searchInput=document.getElementById('postSearch');
+  var searchClear=document.getElementById('postSearchClear');
+  var activeCat='全部';
+  var applyFilter=function(){
+    var q=searchInput?searchInput.value.trim().toLowerCase():'';
+    var shown=0;
     document.querySelectorAll('.post').forEach(function(p){
-      var show=(cat==='全部'||p.dataset.cat===cat);
+      var inCat=(activeCat==='全部'||p.dataset.cat===activeCat);
+      var inQuery=!q||p.textContent.toLowerCase().indexOf(q)>-1;
+      var show=inCat&&inQuery;
       p.style.display=show?'':'none'; if(show)shown++;
     });
     var empty=document.getElementById('postsEmpty');
-    if(empty)empty.hidden=shown>0;
+    if(empty){
+      empty.hidden=shown>0;
+      empty.textContent=q?('没有找到「'+searchInput.value.trim()+'」，换个关键词或清除搜索试试 🌱'):'这个分类还没有种下内容，换个分类看看吧 🌱';
+    }
     var count=document.getElementById('postsCount');
-    if(count)count.textContent=cat+'：'+shown+' 篇';
+    if(count)count.textContent=(q?('搜索「'+searchInput.value.trim()+'」· '):'')+activeCat+'：'+shown+' 篇';
+    if(searchClear)searchClear.hidden=!q;
+  };
+  fb.forEach(function(b){b.addEventListener('click',function(){
+    fb.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});
+    b.classList.add('on');b.setAttribute('aria-pressed','true');
+    activeCat=b.dataset.cat;
     document.querySelectorAll('.topics-line button').forEach(function(t){
-      var on=t.dataset.topic===cat;
+      var on=t.dataset.topic===activeCat;
       t.classList.toggle('on',on);t.setAttribute('aria-pressed',on?'true':'false');
     });
+    applyFilter();
   })});
   // 主题纯文字清单与上方筛选按钮共用同一套筛选
   document.querySelectorAll('.topics-line button').forEach(function(t){
@@ -61,6 +75,19 @@
       if(target)target.click();
     });
   });
+  if(searchInput){
+    searchInput.addEventListener('input',applyFilter);
+    var form=document.getElementById('postSearchForm');
+    if(form)form.addEventListener('submit',function(e){e.preventDefault()});
+    if(searchClear)searchClear.addEventListener('click',function(){
+      searchInput.value='';applyFilter();searchInput.focus();
+    });
+    // 支持 blog.html?q=关键词 直达搜索结果，方便从别处链接过来
+    try{
+      var q0=new URLSearchParams(location.search).get('q');
+      if(q0){searchInput.value=q0;applyFilter();}
+    }catch(e){}
+  }
   // 滚动视差 + 视频离屏暂停
   if(!reduceMotion){
     var ticking=false;

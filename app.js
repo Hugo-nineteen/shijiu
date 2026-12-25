@@ -14,9 +14,17 @@
     video=null;
   }
   var btn=document.getElementById('themeBtn');
+  var syncThemeBtn=function(){
+    if(!btn)return;
+    var dark=document.documentElement.dataset.theme==='dark';
+    btn.setAttribute('aria-pressed',dark?'true':'false');
+    btn.setAttribute('aria-label',dark?'当前深色模式，切换到浅色模式':'当前浅色模式，切换到深色模式');
+  };
+  syncThemeBtn();
   if(btn)btn.addEventListener('click',function(){
     var next=document.documentElement.dataset.theme==='dark'?'light':'dark';
     document.documentElement.dataset.theme=next;
+    syncThemeBtn();
     try{localStorage.setItem('shijiu-theme',next)}catch(e){}
   });
   // 长/短简介切换

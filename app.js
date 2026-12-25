@@ -123,6 +123,7 @@
    {g:'分享',t:'腾讯版小龙虾测试',h:'工具推荐 · 🌿 生长中',k:'qclaw xiaolongxia tengxun',ico:'🌿',href:'blog.html?q='+encodeURIComponent('腾讯版小龙虾测试')},
    {g:'分享',t:'收到QClaw的邀请码了',h:'技术分享 · 🌱 幼苗',k:'qclaw yaoqingma',ico:'🌱',href:'blog.html?q='+encodeURIComponent('收到QClaw的邀请码了')},
    {g:'分享',t:'OpenCode装好小龙虾',h:'工具推荐 · 🌱 幼苗',k:'opencode xiaolongxia',ico:'🌱',href:'blog.html?q='+encodeURIComponent('OpenCode装好小龙虾')},
+   {g:'页面',t:'本站如何建成',h:'幕后说明 · Colophon',k:'colophon muhou jiancheng site',ico:'⚙',href:'colophon.html'},
    {g:'操作',t:'切换深色 / 浅色模式',h:'外观',k:'theme dark light shense qianse',ico:'◐',act:'theme'},
    {g:'操作',t:'复制本站链接',h:'hugo-nineteen.github.io/shijiu',k:'copy link fuzhi lianjie share',ico:'⧉',act:'copy'}
   ];

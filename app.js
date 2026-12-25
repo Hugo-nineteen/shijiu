@@ -208,3 +208,35 @@
   });
  });
 })();
+
+/* v12 · 阅读进度兜底 + 回到顶部（进度条优先走 CSS scroll-driven animations，
+   不支持的浏览器才由这里写 --read-progress；回到顶部滚过一屏多才出现） */
+(function(){
+ document.addEventListener('DOMContentLoaded',function(){
+  var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nativeProgress=window.CSS&&CSS.supports&&CSS.supports('animation-timeline: scroll()');
+  var btn=document.createElement('button');
+  btn.type='button';btn.className='to-top';
+  btn.setAttribute('aria-label','回到顶部');btn.title='回到顶部';
+  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
+  document.body.appendChild(btn);
+  btn.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});
+  });
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var y=window.scrollY||0;
+    btn.classList.toggle('show',y>window.innerHeight*0.9);
+    if(!nativeProgress){
+      var max=document.documentElement.scrollHeight-window.innerHeight;
+      var p=max>0?Math.min(1,Math.max(0,y/max)):0;
+      document.body.style.setProperty('--read-progress',p.toFixed(4));
+    }
+  }
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update);}}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  update();
+ });
+})();

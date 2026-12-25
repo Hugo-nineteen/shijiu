@@ -463,3 +463,40 @@ html[data-theme="dark"]{background:#0a1830}
 @media (forced-colors:active){.cmd-overlay{background:Canvas}.cmd-panel{background:Canvas;color:CanvasText;border:1px solid CanvasText}
   .cmd-search input{color:CanvasText}.cmd-item[aria-selected="true"]{background:Highlight;color:HighlightText}
   .cmd-item[aria-selected="true"] small,.cmd-item[aria-selected="true"] .cmd-go{color:HighlightText}}
+
+/* v12 · Una Kravets 式滚动驱动：进度由滚动位置本身驱动，不靠计时器动画 */
+/* 顶部阅读进度条：支持 scroll-driven animations 时纯 CSS 驱动（animation-timeline），
+   不支持时由 app.js 写 --read-progress 兜底；两种情况都只是 transform，不引发布局抖动 */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:80;
+  background:var(--accent);box-shadow:0 1px 8px rgba(63,95,208,.45);
+  transform:scaleX(var(--read-progress,0));transform-origin:0 50%;pointer-events:none}
+@supports (animation-timeline:scroll()){
+  body::before{animation:readProgress linear both;animation-timeline:scroll(root block)}
+  @keyframes readProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+/* 进度条是用户自己滚动驱动的位置指示、不是自动播放的动效，减少动态偏好下也保留 */
+@media (prefers-reduced-motion:reduce){
+  @supports (animation-timeline:scroll()){
+    body::before{animation:readProgress linear both!important;animation-timeline:scroll(root block)}
+  }
+}
+/* 回到顶部：滚过一屏多才出现，手机端停在底部 Dock 上方不遮挡导航 */
+.to-top{position:fixed;right:18px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:70;
+  width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+  background:var(--glass);color:var(--nav-ink);border:1px solid var(--glass-line);
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  box-shadow:0 12px 32px rgba(5,20,50,.30),inset 0 1px 0 rgba(255,255,255,.55);
+  opacity:0;transform:translateY(10px) scale(.94);pointer-events:none;
+  transition:opacity .18s var(--ease-out),transform .18s var(--ease-out),background-color .18s ease}
+.to-top svg{width:21px;height:21px}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:active{transform:scale(.97)}
+@media (max-width:820px){
+  .to-top{right:16px;bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){.to-top{transition:none;transform:none}}
+@media (forced-colors:active){
+  body::before{background:Highlight;box-shadow:none}
+  .to-top{background:Canvas;color:CanvasText;border:1px solid CanvasText;
+    -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+}

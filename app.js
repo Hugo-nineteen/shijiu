@@ -118,6 +118,7 @@
    {g:'页面',t:'首页',h:'十九的个人世界',k:'home shouye index',ico:'⌂',href:'index.html'},
    {g:'页面',t:'分享',h:'技术、工具与生活记录',k:'blog fenxiang posts',ico:'✎',href:'blog.html'},
    {g:'页面',t:'交友',h:'讨论墙与联系方式',k:'links jiaoyou friends',ico:'◎',href:'links.html'},
+   {g:'页面',t:'现在',h:'最近在忙什么',k:'now xianzai zuijin',ico:'◷',href:'now.html'},
    {g:'页面',t:'关于',h:'关于十九',k:'about guanyu',ico:'☺',href:'about.html'},
    {g:'分享',t:'腾讯版小龙虾测试',h:'工具推荐 · 🌿 生长中',k:'qclaw xiaolongxia tengxun',ico:'🌿',href:'blog.html?q='+encodeURIComponent('腾讯版小龙虾测试')},
    {g:'分享',t:'收到QClaw的邀请码了',h:'技术分享 · 🌱 幼苗',k:'qclaw yaoqingma',ico:'🌱',href:'blog.html?q='+encodeURIComponent('收到QClaw的邀请码了')},

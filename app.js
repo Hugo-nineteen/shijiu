@@ -110,3 +110,101 @@
   }
  });
 })();
+
+/* v11 · 命令菜单（⌘K / Ctrl+K / 顶栏搜索按钮）：搜页面、分享与常用操作 */
+(function(){
+ document.addEventListener('DOMContentLoaded',function(){
+  var ITEMS=[
+   {g:'页面',t:'首页',h:'十九的个人世界',k:'home shouye index',ico:'⌂',href:'index.html'},
+   {g:'页面',t:'分享',h:'技术、工具与生活记录',k:'blog fenxiang posts',ico:'✎',href:'blog.html'},
+   {g:'页面',t:'交友',h:'讨论墙与联系方式',k:'links jiaoyou friends',ico:'◎',href:'links.html'},
+   {g:'页面',t:'关于',h:'关于十九',k:'about guanyu',ico:'☺',href:'about.html'},
+   {g:'分享',t:'腾讯版小龙虾测试',h:'工具推荐 · 🌿 生长中',k:'qclaw xiaolongxia tengxun',ico:'🌿',href:'blog.html?q='+encodeURIComponent('腾讯版小龙虾测试')},
+   {g:'分享',t:'收到QClaw的邀请码了',h:'技术分享 · 🌱 幼苗',k:'qclaw yaoqingma',ico:'🌱',href:'blog.html?q='+encodeURIComponent('收到QClaw的邀请码了')},
+   {g:'分享',t:'OpenCode装好小龙虾',h:'工具推荐 · 🌱 幼苗',k:'opencode xiaolongxia',ico:'🌱',href:'blog.html?q='+encodeURIComponent('OpenCode装好小龙虾')},
+   {g:'操作',t:'切换深色 / 浅色模式',h:'外观',k:'theme dark light shense qianse',ico:'◐',act:'theme'},
+   {g:'操作',t:'复制本站链接',h:'hugo-nineteen.github.io/shijiu',k:'copy link fuzhi lianjie share',ico:'⧉',act:'copy'}
+  ];
+  var nav=document.querySelector('.nav'),themeBtn=document.getElementById('themeBtn');
+  var openBtn=document.createElement('button');
+  openBtn.type='button';openBtn.className='cmd-open-btn';
+  openBtn.setAttribute('aria-label','打开快速跳转（⌘K）');openBtn.setAttribute('aria-haspopup','dialog');
+  openBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>';
+  if(nav&&themeBtn)nav.insertBefore(openBtn,themeBtn);else if(nav)nav.appendChild(openBtn);
+  var overlay=document.createElement('div');
+  overlay.className='cmd-overlay';overlay.hidden=true;
+  overlay.innerHTML='<div class="cmd-panel" role="dialog" aria-modal="true" aria-label="快速跳转">'
+   +'<div class="cmd-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>'
+   +'<input id="cmdInput" type="search" autocomplete="off" placeholder="搜页面、分享或操作…" aria-label="搜索页面、分享或操作" role="combobox" aria-expanded="true" aria-controls="cmdList" aria-activedescendant="">'
+   +'<kbd>Esc</kbd></div>'
+   +'<div class="cmd-list" id="cmdList" role="listbox" aria-label="结果"></div>'
+   +'<div class="cmd-foot"><span><kbd>↑↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span id="cmdStatus" aria-live="polite"></span></div></div>';
+  document.body.appendChild(overlay);
+  var input=overlay.querySelector('#cmdInput'),list=overlay.querySelector('#cmdList'),
+      status=overlay.querySelector('#cmdStatus'),visible=[],sel=0,lastFocus=null;
+  function render(){
+   var q=input.value.trim().toLowerCase();
+   visible=ITEMS.filter(function(it){return !q||(it.t+' '+it.h+' '+it.k).toLowerCase().indexOf(q)>-1});
+   if(sel>=visible.length)sel=Math.max(0,visible.length-1);
+   list.innerHTML='';
+   if(!visible.length){
+     var e=document.createElement('p');e.className='cmd-empty';
+     e.textContent='没有找到「'+input.value.trim()+'」，换个词试试 🌱';list.appendChild(e);
+     input.setAttribute('aria-activedescendant','');return;
+   }
+   var lastG='';
+   visible.forEach(function(it,i){
+     if(it.g!==lastG){lastG=it.g;var gh=document.createElement('p');gh.className='cmd-group';gh.textContent=it.g;list.appendChild(gh);}
+     var b=document.createElement('button');
+     b.type='button';b.className='cmd-item';b.id='cmd-item-'+i;
+     b.setAttribute('role','option');b.setAttribute('aria-selected',i===sel?'true':'false');
+     b.innerHTML='<span class="cmd-ico" aria-hidden="true"></span><span class="cmd-main"><strong></strong><small></small></span><span class="cmd-go" aria-hidden="true">→</span>';
+     b.querySelector('.cmd-ico').textContent=it.ico;
+     b.querySelector('strong').textContent=it.t;
+     b.querySelector('small').textContent=it.h;
+     b.addEventListener('click',function(){activate(it)});
+     b.addEventListener('mousemove',function(){if(sel!==i){sel=i;paint();}});
+     list.appendChild(b);
+   });
+   input.setAttribute('aria-activedescendant','cmd-item-'+sel);
+  }
+  function paint(){
+   list.querySelectorAll('.cmd-item').forEach(function(el,i){
+     el.setAttribute('aria-selected',i===sel?'true':'false');
+     if(i===sel)el.scrollIntoView({block:'nearest'});
+   });
+   input.setAttribute('aria-activedescendant',visible.length?'cmd-item-'+sel:'');
+  }
+  function open(){lastFocus=document.activeElement;overlay.hidden=false;status.textContent='';
+    input.value='';sel=0;render();document.documentElement.style.overflow='hidden';input.focus();}
+  function close(){overlay.hidden=true;document.documentElement.style.overflow='';
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+  function activate(it){
+    if(it.href){location.href=it.href;return;}
+    if(it.act==='theme'&&themeBtn){themeBtn.click();close();return;}
+    if(it.act==='copy'){
+      var url='https://hugo-nineteen.github.io/shijiu/';
+      var done=function(){status.textContent='链接已复制 ✓';setTimeout(close,650);};
+      if(navigator.clipboard&&navigator.clipboard.writeText)
+        navigator.clipboard.writeText(url).then(done,function(){status.textContent=url;});
+      else status.textContent=url;
+    }
+  }
+  openBtn.addEventListener('click',open);
+  overlay.addEventListener('click',function(e){if(e.target===overlay)close();});
+  input.addEventListener('input',function(){sel=0;render();});
+  input.addEventListener('keydown',function(e){
+    if(e.key==='ArrowDown'){e.preventDefault();if(visible.length){sel=(sel+1)%visible.length;paint();}}
+    else if(e.key==='ArrowUp'){e.preventDefault();if(visible.length){sel=(sel-1+visible.length)%visible.length;paint();}}
+    else if(e.key==='Enter'){e.preventDefault();if(visible[sel])activate(visible[sel]);}
+    else if(e.key==='Tab'){e.preventDefault();}
+  });
+  document.addEventListener('keydown',function(e){
+    var tag=(e.target&&e.target.tagName)||'';
+    var typing=tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(e.target&&e.target.isContentEditable);
+    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();overlay.hidden?open():close();}
+    else if(e.key==='Escape'&&!overlay.hidden){e.preventDefault();close();}
+    else if(e.key==='/'&&!typing&&overlay.hidden){e.preventDefault();open();}
+  });
+ });
+})();

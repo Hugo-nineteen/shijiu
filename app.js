@@ -48,7 +48,19 @@
     if(empty)empty.hidden=shown>0;
     var count=document.getElementById('postsCount');
     if(count)count.textContent=cat+'：'+shown+' 篇';
+    document.querySelectorAll('.topics-line button').forEach(function(t){
+      var on=t.dataset.topic===cat;
+      t.classList.toggle('on',on);t.setAttribute('aria-pressed',on?'true':'false');
+    });
   })});
+  // 主题纯文字清单与上方筛选按钮共用同一套筛选
+  document.querySelectorAll('.topics-line button').forEach(function(t){
+    t.addEventListener('click',function(){
+      var target=null;
+      fb.forEach(function(b){if(b.dataset.cat===t.dataset.topic)target=b});
+      if(target)target.click();
+    });
+  });
   // 滚动视差 + 视频离屏暂停
   if(!reduceMotion){
     var ticking=false;

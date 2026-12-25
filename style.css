@@ -352,3 +352,28 @@ main{scroll-margin-top:84px}
     background:Highlight;color:HighlightText}
 }
 @media (prefers-reduced-motion:reduce){.skip-link{transition:none}}
+
+/* v7 · Steph Ango 式索引：主题是纯文字清单、文章按「年·月」时间线排，不堆卡片 */
+.topics-archive{margin-top:40px;padding-top:30px;border-top:1px solid var(--line2)}
+.topics-line{color:var(--muted);font-size:15px;line-height:2}
+.topics-line .now-label{margin-right:10px}
+.topics-line button{font:inherit;color:var(--ink);font-weight:600;padding:8px 2px;min-height:44px;
+  text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;cursor:pointer;
+  transition:color .16s ease}
+.topics-line button:hover{color:var(--accent);text-decoration-color:var(--accent)}
+.topics-line button.on{color:var(--accent);text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.archive-title{margin-top:26px;font-size:18px;font-weight:800;display:flex;align-items:baseline;gap:12px}
+.archive-list{list-style:none;margin-top:14px}
+.archive-list li{display:grid;grid-template-columns:92px 1fr auto;gap:14px;align-items:baseline;
+  padding:13px 2px;border-bottom:1px solid var(--line2)}
+.archive-list time{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.archive-list a{font-weight:650;font-size:15.5px;line-height:1.5;
+  text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;
+  transition:color .16s ease,transform .18s var(--ease-out)}
+.archive-list a:hover{color:var(--accent);text-decoration-color:var(--accent);transform:translateX(3px)}
+.archive-list li>span{color:var(--muted);font-size:13px;white-space:nowrap}
+@media (hover:none){.archive-list a:hover{transform:none}}
+@media (max-width:560px){
+  .archive-list li{grid-template-columns:78px 1fr;gap:4px 12px}
+  .archive-list li>span{grid-column:2}
+}

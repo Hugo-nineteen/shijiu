@@ -313,3 +313,17 @@ html[data-theme="dark"] .stage-bud{background:#234d35;color:#bfe6cc}
 html[data-theme="dark"] .stage-ever{background:#1d4a3a;color:#b8e8d2}
 .posts-empty{margin-top:18px;border:1.5px dashed var(--line);border-radius:20px;padding:30px 16px;text-align:center;color:var(--muted);font-weight:550;background:var(--card-soft)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* v5 · Max Böck 式精选置顶：首页先给挑好的代表作+一句话摘要，而非空占位 */
+.featured{margin-top:36px}
+.featured-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.featured-head h2{margin-top:6px;font-size:clamp(22px,4.5vw,30px);letter-spacing:-.02em}
+.featured-all{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;color:var(--accent);font-size:14px;font-weight:700;text-decoration:none}
+.featured-all:hover{text-decoration:underline;text-underline-offset:4px}
+.featured-list{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.featured-item{display:block;background:var(--card);border:1px solid var(--line2);border-radius:24px;padding:22px;color:var(--ink);text-decoration:none;box-shadow:0 8px 24px rgba(15,35,75,.07);transition:transform .18s var(--ease-out),box-shadow .18s var(--ease-out)}
+.featured-item h3{margin-top:14px;font-size:18px;line-height:1.4;letter-spacing:-.01em}
+.featured-item p{margin-top:8px;color:var(--muted);line-height:1.65;font-size:14.5px}
+@media (hover:hover){.featured-item:hover{transform:translateY(-3px)}}
+.featured-item:active{transform:scale(.97)}
+@media (max-width:760px){.featured-list{grid-template-columns:1fr}.featured-item{padding:20px}}

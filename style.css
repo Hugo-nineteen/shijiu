@@ -394,3 +394,26 @@ main{scroll-margin-top:84px}
 .post-search+.filters{margin-top:16px}
 @media (forced-colors:active){.post-search{background:Canvas;color:CanvasText;border:1px solid CanvasText}
   .post-search input{color:CanvasText}.post-search button{background:ButtonFace;color:ButtonText}}
+
+/* v9 · Bramus 式跨页 View Transition：顶栏/Dock 持续存在，正文短淡入，不硬切 */
+html{background:#79b6e2}
+html[data-theme="dark"]{background:#0a1830}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .20s var(--ease-out) both}
+::view-transition-new(root){animation:vtIn .30s var(--ease-out) both}
+@keyframes vtOut{to{opacity:0;transform:translateY(-6px) scale(.996)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(10px) scale(.996)}}
+/* 顶栏与底部 Dock 在四页都存在：给它们固定名字，换页时原地交叉淡化（含选中态变化），不跟着正文一起消失重现 */
+.nav{view-transition-name:shijiu-topnav}
+.dock{view-transition-name:shijiu-dock}
+::view-transition-group(shijiu-topnav),::view-transition-group(shijiu-dock){
+  animation-duration:.30s;animation-timing-function:var(--ease-out)}
+::view-transition-old(shijiu-topnav),::view-transition-new(shijiu-topnav),
+::view-transition-old(shijiu-dock),::view-transition-new(shijiu-dock){
+  animation-duration:.30s;mix-blend-mode:normal}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root),
+  ::view-transition-group(shijiu-topnav),::view-transition-group(shijiu-dock),
+  ::view-transition-old(shijiu-topnav),::view-transition-new(shijiu-topnav),
+  ::view-transition-old(shijiu-dock),::view-transition-new(shijiu-dock){animation:none}
+}

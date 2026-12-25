@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="rss-styles.xsl"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>十九的个人世界 · 分享</title>
+<link>https://hugo-nineteen.github.io/shijiu/blog.html</link>
+<description>在十九的个人世界分享技术、工具和生活的点点滴滴：AI 工具试用、技术分享与资源推荐。</description>
+<language>zh-CN</language>
+<lastBuildDate>Sat, 26 Dec 2026 06:30:00 +0800</lastBuildDate>
+<atom:link href="https://hugo-nineteen.github.io/shijiu/feed.xml" rel="self" type="application/rss+xml"/>
+<image>
+<url>https://hugo-nineteen.github.io/shijiu/assets/og-cover.jpg</url>
+<title>十九的个人世界 · 分享</title>
+<link>https://hugo-nineteen.github.io/shijiu/blog.html</link>
+</image>
+<item>
+<title>收到QClaw的邀请码了</title>
+<link>https://hugo-nineteen.github.io/shijiu/blog.html?q=QClaw</link>
+<guid isPermaLink="false">shijiu-2026-03-19-qclaw</guid>
+<category>技术分享</category>
+<description>今天终于收到QClaw的邀请码了。</description>
+<pubDate>Thu, 19 Mar 2026 00:00:00 +0800</pubDate>
+</item>
+<item>
+<title>腾讯版小龙虾测试</title>
+<link>https://hugo-nineteen.github.io/shijiu/blog.html?q=%E5%B0%8F%E9%BE%99%E8%99%BE</link>
+<guid isPermaLink="false">shijiu-2026-03-15-xiaolongxia-test</guid>
+<category>工具推荐</category>
+<description>我花了1天时间测试了腾讯版小龙虾。</description>
+<pubDate>Sun, 15 Mar 2026 00:00:00 +0800</pubDate>
+</item>
+<item>
+<title>OpenCode装好小龙虾</title>
+<link>https://hugo-nineteen.github.io/shijiu/blog.html?q=OpenCode</link>
+<guid isPermaLink="false">shijiu-2026-03-10-opencode</guid>
+<category>工具推荐</category>
+<description>OpenCode一键帮你搞定配置。</description>
+<pubDate>Tue, 10 Mar 2026 00:00:00 +0800</pubDate>
+</item>
+</channel>
+</rss>

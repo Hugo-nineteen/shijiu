@@ -532,3 +532,9 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:8
   .now-updated{background:Canvas;color:CanvasText;border:1px solid CanvasText}
   .focus-tag,.now-more,.now-inline{color:LinkText}
 }
+
+/* v14 · Cassidy Williams 式 RSS：订阅入口看得见，feed 在浏览器里也好看 */
+.rss-hint{margin-top:16px;color:var(--muted);font-size:14.5px;line-height:1.7}
+.rss-hint a{color:var(--accent);font-weight:750;text-decoration:underline;text-underline-offset:4px;padding:10px 2px}
+.foot-rss{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center;padding:8px 4px}
+@media (forced-colors:active){.rss-hint a,.foot-rss{color:LinkText}}

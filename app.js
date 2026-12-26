@@ -3,15 +3,36 @@
  var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
  document.documentElement.dataset.theme=saved||(prefersDark?'dark':'light');
  document.addEventListener('DOMContentLoaded',function(){
+  // v19 背景视频（约 1.8MB）按条件加载：HTML 里只有 data-src、preload=none，
+  // 减少动态 / 省流量 / 2G 慢网时根本不下载，只留静态海景图；
+  // 条件允许时也等页面空闲再加载，不和正文抢带宽；切后台暂停省电。
   var video=document.querySelector('.bg-video');
-  var poster=document.querySelector('.bg-poster');
   var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var saveData=!!(navigator.connection&&navigator.connection.saveData);
-  if(video&&(reduceMotion||saveData)){
-    video.removeAttribute('autoplay');video.pause();
-    var source=video.querySelector('source');if(source)source.remove();
-    video.removeAttribute('src');video.load();video.style.display='none';
-    video=null;
+  var conn=navigator.connection||null;
+  var saveData=!!(conn&&conn.saveData);
+  var slowNet=!!(conn&&/(^|-)2g$/.test(conn.effectiveType||''));
+  if(video&&!reduceMotion&&!saveData&&!slowNet){
+    var started=false;
+    var startVideo=function(){
+      if(started||document.hidden)return;
+      started=true;
+      var source=video.querySelector('source[data-src]');
+      if(source){source.src=source.getAttribute('data-src');source.removeAttribute('data-src');}
+      video.load();
+      var p=video.play();
+      if(p&&p.catch)p.catch(function(){video.style.display='none';});
+      video.addEventListener('playing',function(){video.classList.add('is-playing');});
+    };
+    if(window.requestIdleCallback)requestIdleCallback(startVideo,{timeout:1500});
+    else if(document.readyState==='complete')setTimeout(startVideo,400);
+    else window.addEventListener('load',function(){setTimeout(startVideo,400);});
+    document.addEventListener('visibilitychange',function(){
+      if(document.hidden){if(started)video.pause();}
+      else if(started){var p=video.play();if(p&&p.catch)p.catch(function(){});}
+      else startVideo();
+    });
+  }else if(video){
+    video.style.display='none';
   }
   var btn=document.getElementById('themeBtn');
   var syncThemeBtn=function(){

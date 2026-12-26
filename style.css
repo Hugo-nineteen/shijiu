@@ -653,3 +653,9 @@ p,li,small{text-wrap:pretty}
 @media print{
   .notfound-actions{display:none}
 }
+
+/* v19 · 背景视频条件加载：先显示静态海景图，视频真正开始播放后才淡入，
+   避免首帧跳变；减少动态/省流量时视频不下载、不显示（见 app.js）。 */
+.bg-video{opacity:0;transition:opacity .8s ease,filter .45s ease}
+.bg-video.is-playing{opacity:1}
+@media (prefers-reduced-motion:reduce){.bg-video{display:none}}

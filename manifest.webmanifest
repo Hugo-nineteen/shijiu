@@ -1,0 +1,61 @@
+{
+ "name": "十九的个人世界",
+ "short_name": "十九的世界",
+ "lang": "zh-CN",
+ "description": "十九的个人世界：大二在校生、数码爱好者与 AI 发烧友的精神自留地，分享技术探索、数码体验与生活感悟。",
+ "id": "/shijiu/",
+ "start_url": "/shijiu/",
+ "scope": "/shijiu/",
+ "display": "standalone",
+ "background_color": "#0a1830",
+ "theme_color": "#0a1830",
+ "icons": [
+  {
+   "src": "assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "分享",
+   "url": "/shijiu/blog.html",
+   "icons": [
+    {
+     "src": "assets/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "现在",
+   "url": "/shijiu/now.html",
+   "icons": [
+    {
+     "src": "assets/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "关于",
+   "url": "/shijiu/about.html",
+   "icons": [
+    {
+     "src": "assets/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

@@ -7,6 +7,7 @@
   // 减少动态 / 省流量 / 2G 慢网时根本不下载，只留静态海景图；
   // 条件允许时也等页面空闲再加载，不和正文抢带宽；切后台暂停省电。
   var video=document.querySelector('.bg-video');
+  var poster=document.querySelector('.bg-poster');
   var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var conn=navigator.connection||null;
   var saveData=!!(conn&&conn.saveData);
@@ -273,5 +274,19 @@
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',onScroll);
   update();
+ });
+})();
+
+/* v20 · 离线增强（Jake Archibald 式：网络是增强、不是前提）。
+   在线时 Service Worker 永远先走网络拿最新版，断网才用缓存副本；
+   注册失败或浏览器不支持就当没这回事，站点照常。路径按 app.js
+   所在目录解析，404 深路径下也能注册到正确的 sw.js。 */
+(function(){
+ if(!('serviceWorker' in navigator))return;
+ var base=(document.currentScript&&document.currentScript.src)||location.href;
+ window.addEventListener('load',function(){
+  try{
+   navigator.serviceWorker.register(new URL('sw.js',base).href).catch(function(){});
+  }catch(e){}
  });
 })();

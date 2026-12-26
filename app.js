@@ -21,6 +21,15 @@
     btn.setAttribute('aria-label',dark?'当前深色模式，切换到浅色模式':'当前浅色模式，切换到深色模式');
   };
   syncThemeBtn();
+  // 404 页：把走错的地址原样显示出来，方便检查拼写（textContent 写入，不拼 HTML）
+  var nfWrap=document.getElementById('notFoundPathWrap');
+  var nfPath=document.getElementById('notFoundPath');
+  if(nfWrap&&nfPath){
+    var shown=location.pathname;
+    try{shown=decodeURIComponent(shown)}catch(e){}
+    nfPath.textContent=shown;
+    nfWrap.hidden=false;
+  }
   if(btn)btn.addEventListener('click',function(){
     var next=document.documentElement.dataset.theme==='dark'?'light':'dark';
     document.documentElement.dataset.theme=next;
@@ -113,6 +122,9 @@
 
 /* v11 · 命令菜单（⌘K / Ctrl+K / 顶栏搜索按钮）：搜页面、分享与常用操作 */
 (function(){
+ // 链接按 app.js 所在目录解析：404 页会在任意深路径下被返回，
+ // 相对链接在那里会指错地方；按脚本目录解析则到处都对。
+ var scriptBase=(document.currentScript&&document.currentScript.src)||location.href;
  document.addEventListener('DOMContentLoaded',function(){
   var ITEMS=[
    {g:'页面',t:'首页',h:'十九的个人世界',k:'home shouye index',ico:'⌂',href:'index.html'},
@@ -182,7 +194,7 @@
   function close(){overlay.hidden=true;document.documentElement.style.overflow='';
     if(lastFocus&&lastFocus.focus)lastFocus.focus();}
   function activate(it){
-    if(it.href){location.href=it.href;return;}
+    if(it.href){location.href=new URL(it.href,scriptBase).href;return;}
     if(it.act==='theme'&&themeBtn){themeBtn.click();close();return;}
     if(it.act==='copy'){
       var url='https://hugo-nineteen.github.io/shijiu/';

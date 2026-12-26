@@ -637,3 +637,19 @@ p,li,small{text-wrap:pretty}
 @media print{
   .colophon-list>div,.slash-list li{break-inside:avoid}
 }
+
+/* v18 · 404 兜底页：走错路也要有地方落脚。地址用等宽字体原样显示，
+   长路径允许断行不撑破手机版面；按钮复用 .btn，触控高度足够。 */
+.notfound-path{margin-top:18px;color:var(--muted);font-size:14px;line-height:1.7}
+.notfound-path code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:13.5px;color:var(--ink);background:var(--chip);border:1px solid var(--line2);
+  border-radius:8px;padding:2px 8px;overflow-wrap:anywhere}
+.notfound-actions{margin-top:26px}
+.notfound-actions .btn{display:inline-flex;align-items:center;justify-content:center;
+  text-decoration:none}
+@media (forced-colors:active){
+  .notfound-path code{background:Canvas;color:CanvasText;border-color:CanvasText}
+}
+@media print{
+  .notfound-actions{display:none}
+}
